@@ -9,10 +9,9 @@ schedule:
   end_date: '2026-12-22'
   end_time: '18:30'
   exclude_dates:
-  - '2026-11-03'
-  - '2026-11-10'
-  - '2026-11-17'
   - '2026-12-01'
+  - '2026-12-08'
+  - '2026-12-22'
   frequency:
     interval_weeks: 1
     offset_weeks: 0
