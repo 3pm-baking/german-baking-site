@@ -1457,7 +1457,8 @@ THANKSGIVING_SLUGS = [
 ]
 # Flip to False once the drop closes: the page switches to its closed state
 # (newsletter capture) and the URL stays live year over year.
-THANKSGIVING_OPEN = True
+# Closed 2026-12-07: the Nov 24 pickup passed; the drop is closed in Tailgate.
+THANKSGIVING_OPEN = False
 # Customer-facing window copy; keep in step with the drop's cutoff/pickup.
 THANKSGIVING_ORDER_CLOSE = "Sunday, November 22, 3:30 PM"
 THANKSGIVING_PICKUP_DAY = "Tuesday, November 24"
