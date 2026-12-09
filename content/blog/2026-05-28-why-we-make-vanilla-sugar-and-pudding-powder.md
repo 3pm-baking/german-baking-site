@@ -12,6 +12,12 @@ related_products:
   - pudding-powder
 ---
 
+*Puddingpulver*, German pudding powder, is cornstarch, sugar, and real
+vanilla or real chocolate. Stir it into hot milk and you have pudding.
+*Vanillezucker*, vanilla sugar, is fine sugar mixed with ground whole
+vanilla beans. Both are everyday pantry staples in Germany, and both are
+easy to make at home.
+
 ## The American Grocery Store Aisle
 
 Every time I walk down a baking aisle in an American grocery store, I find myself picking up boxes and reading the ingredient lists. It has become a habit, and it rarely makes me happy.

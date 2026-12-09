@@ -13,6 +13,12 @@ meta_description: "What is quark-oil dough? The German bakery staple behind our
 page_title: "Quark-Oil Dough: The German Bakery Staple Behind Our Star Coins"
 ---
 
+*Quark-Ölteig*, quark-oil dough, is a German bakery staple, and a quick
+one: quark and oil take the place of yeast and long rising, and the dough
+goes straight from the bowl to the tray. It bakes into *Streuseltaler*,
+jam-and-fruit pastries with streusel on top, and it is the base of our
+[Star Coins](/products/star-coins.html).
+
 Selling [Star Coins](/products/star-coins.html) at the market stand has led to
 the same conversation a few times now. Someone looks at the tray and asks what
 it is. I have been trying to explain it ever since, and the best I have come up

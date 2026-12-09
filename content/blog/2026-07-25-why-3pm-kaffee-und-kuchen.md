@@ -11,6 +11,11 @@ page_title: "What Is Kaffee und Kuchen? The German Coffee and Cake Tradition | 3
 image: 3pm-german-baking-68.jpg
 ---
 
+*Kaffee und Kuchen*, coffee and cake, is the German daily ritual of sitting
+down for a cup of coffee and a slice of cake in the afternoon, usually
+around 3pm. It is a short daily break rather than a dessert course, and it
+is the reason our bakery is named 3pm German Baking.
+
 ## A Thing You Notice
 
 When I lived in Germany, I started noticing that cake was always on the display at cafés in the afternoon. Not for any special reason, just as a normal part of the day. At the time I did not think much about it, it was just how things were.

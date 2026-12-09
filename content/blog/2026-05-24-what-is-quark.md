@@ -10,6 +10,12 @@ related_products:
   - german-cheesecake
 ---
 
+Quark is a fresh German dairy product, somewhere between yogurt and cream
+cheese. Soured milk is warmed until it curdles, then strained, with nothing
+else added. German cheesecake, *Käsekuchen*, is baked with fat-free
+*Magerquark* instead of cream cheese, which is why it comes out lighter and
+tangier than the New York style.
+
 ## The First Time I Heard "Quark"
 
 When my wife, Mary, first sent me to a German grocery store to pick up quark, I stood in the dairy aisle completely lost.

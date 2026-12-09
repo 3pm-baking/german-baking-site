@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    
+<!-- Analytics: GA4 loads immediately for visitors outside the EU/UK/Switzerland
+     (Google EU user consent policy). Visitors from those regions get a small
+     opt-in banner; GA4 loads only if they accept. The country check is a
+     cookieless request that returns only a country code. If the country can't
+     be determined, we fail closed: no tracking, no banner. dataLayer and
+     gtag() are always defined so inline event calls (footer links, popup,
+     etc.) are safe no-ops for visitors who haven't opted in. -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+(function () {
+  var CONSENT_KEY = 'analytics-consent';
+  // EEA member states + UK + Switzerland. Cloudflare reports the UK as "GB".
+  var RESTRICTED = /^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH|EU)$/;
+
+  function storedConsent() {
+    try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
+  }
+
+  function loadGA() {
+    if (window.__gaLoaded) return;
+    window.__gaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-LSQR5YT04Y';
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'G-LSQR5YT04Y');
+  }
+
+  function showBanner() {
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'dialog');
+    bar.setAttribute('aria-label', 'Analytics consent');
+    bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;' +
+      'max-width:520px;margin:0 auto;padding:16px 20px;z-index:9999;' +
+      'background:#1a1a1a;color:#f5f1e8;border-radius:8px;' +
+      'font-family:Inter,sans-serif;font-size:14px;line-height:1.5;' +
+      'box-shadow:0 4px 16px rgba(0,0,0,.25);';
+    bar.innerHTML =
+      '<p style="margin:0 0 12px;">We use Google Analytics to see which ' +
+      'pages and recipes are popular. Nothing is sold or shared, and no ads ' +
+      'are personalized. May we measure your visit?</p>';
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;';
+    var decline = document.createElement('button');
+    decline.textContent = 'No thanks';
+    decline.style.cssText = 'padding:6px 14px;border-radius:6px;' +
+      'border:1px solid #f5f1e8;background:transparent;color:#f5f1e8;' +
+      'cursor:pointer;font-size:14px;';
+    var allow = document.createElement('button');
+    allow.textContent = 'Allow';
+    allow.style.cssText = 'padding:6px 14px;border-radius:6px;' +
+      'border:1px solid #f5f1e8;background:#f5f1e8;color:#1a1a1a;' +
+      'cursor:pointer;font-size:14px;';
+    row.appendChild(decline);
+    row.appendChild(allow);
+    bar.appendChild(row);
+    document.body.appendChild(bar);
+    function choose(value) {
+      try { localStorage.setItem(CONSENT_KEY, value); } catch (e) {}
+      bar.remove();
+      if (value === 'granted') loadGA();
+    }
+    allow.addEventListener('click', function () { choose('granted'); });
+    decline.addEventListener('click', function () { choose('denied'); });
+  }
+
+  fetch('https://www.cloudflare.com/cdn-cgi/trace')
+    .then(function (r) { return r.text(); })
+    .then(function (t) {
+      var m = t.match(/^loc=(\w{2,3})$/m);
+      if (!m) return; // fail closed: unknown country, no tracking
+      if (!RESTRICTED.test(m[1])) { loadGA(); return; }
+      var consent = storedConsent();
+      if (consent === 'granted') loadGA();
+      else if (consent !== 'denied') showBanner();
+    })
+    .catch(function () {}); // fail closed
+})();
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="3pm German Baking is a micro bakery in Asheville, NC, founded in 2026 by Mary, a baker from Cologne. German cakes and pastries from scratch at local farmers markets, by direct order, and wholesale for cafés and restaurants.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="3pm German Baking">
+    <meta property="og:title" content="About 3pm German Baking | 3pm German Baking">
+    <meta property="og:description" content="3pm German Baking is a micro bakery in Asheville, NC, founded in 2026 by Mary, a baker from Cologne. German cakes and pastries from scratch at local farmers markets, by direct order, and wholesale for cafés and restaurants.">
+    <meta property="og:url"
+          content="https://germanbakingasheville.com/about.html">
+    <meta property="og:image"
+          content="https://germanbakingasheville.com/images/logo.png">
+    <meta property="og:image:width" content="400">
+    <meta property="og:image:height" content="400">
+    <meta property="og:image:alt"
+          content="3pm German Baking logo — authentic German baking in Asheville, NC">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="About 3pm German Baking | 3pm German Baking">
+    <meta name="twitter:description" content="3pm German Baking is a micro bakery in Asheville, NC, founded in 2026 by Mary, a baker from Cologne. German cakes and pastries from scratch at local farmers markets, by direct order, and wholesale for cafés and restaurants.">
+    <meta name="twitter:image"
+          content="https://germanbakingasheville.com/images/logo.png">
+    <meta name="twitter:image:alt"
+          content="3pm German Baking — authentic German baking in Asheville, NC">
+    <link rel="canonical"
+          href="https://germanbakingasheville.com/about.html">
+    <title>About 3pm German Baking | 3pm German Baking</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+          media="print"
+          onload="this.media='all'">
+    <noscript>
+      <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap">
+    </noscript>
+    <link rel="stylesheet" href="styles.min.css">
+    <meta name="theme-color" content="#1a1a1a">
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header class="blog-header">
+      <div class="container">
+        <a href="index.html" class="blog-header__logo-link">
+          <img src="images/logo.png"
+               alt="3pm German Baking"
+               width="400"
+               height="400"
+               class="blog-header__logo">
+        </a>
+      </div>
+    </header>
+    <main id="main-content" class="blog-post">
+      <div class="container container--narrow">
+        <article>
+          <header class="blog-post__header">
+            <h1 class="blog-post__title">About 3pm German Baking</h1>
+            <div class="divider">
+              <span class="divider__icon">✿</span>
+            </div>
+          </header>
+          <div class="blog-post__content"><p>3pm German Baking is a micro bakery in Asheville, North Carolina. We bake
+German cakes, pastries, and cookies from scratch and sell them at local
+farmers markets, by direct order with local delivery, and wholesale to cafés
+and restaurants around town. Mary, the baker, grew up in Cologne, Germany.
+William, her husband, handles the rest of the business and does the taste
+testing. The name comes from <em>Kaffee und Kuchen</em>, the German afternoon
+tradition of coffee and cake around 3pm.</p>
+<h2>How It Started</h2>
+<p>A road trip through the Blue Ridge Mountains brought us past Asheville in
+2025, and a walk through the North Asheville farmers market is where the
+idea was planted: a city full of people selling what they make with their
+own hands. We moved here, and in 2026 the idea became 3pm German Baking.
+<a href="/blog/how-north-asheville-market-started-our-bakery.html">The full story is on the blog</a>.</p>
+<h2>Why the Name</h2>
+<p>Mary grew up with <em>Kaffee und Kuchen</em>. Every afternoon, coffee and a slice
+of cake, a short break in the middle of the day rather than a heavy dessert
+at its end. German cakes are baked for that moment: lighter and less sweet
+than what most American bakeries offer. The name is the promise. Read more
+about the tradition
+<a href="/blog/why-3pm-kaffee-und-kuchen.html">here</a>.</p>
+<h2>How We Bake</h2>
+<p>Everything is made from scratch, the way Mary learned it from her Omas:
+seasonal cakes, traditional techniques, and real ingredients wherever we can
+source them locally. Mary is gluten-free herself, so she knows what it means
+to find a treat that doesn't compromise. That is why many of our cakes come
+in gluten-free, dairy-free, or vegan versions that keep the taste and the
+tradition intact.</p>
+<h2>Where to Find Us</h2>
+<p>Look for our stand at farmers markets around Asheville, including the West
+Asheville Tailgate Market and the North Asheville Tailgate Market, plus
+pop-ups around the county such as the Black Mountain holiday markets. The
+current schedule is always on
+<a href="/index.html#find-us">our homepage</a>.</p>
+<h2>How to Reach Out</h2>
+<p>The easiest way to say hello is
+<a href="mailto:info@germanbakingasheville.com" onclick="gtag('event', 'email_click', {email_to: 'info'});">info@germanbakingasheville.com</a>.
+We answer questions about orders, custom cakes, and anything else.</p>
+<ul>
+<li><strong>Direct orders</strong>: many products are available for direct order with local
+  delivery throughout the Asheville area. Email us to arrange one.</li>
+<li><strong>Custom cakes</strong>: birthdays, dinner parties, and special occasions.
+  <a href="/blog/custom-cake-orders.html">More about custom cakes here</a>.</li>
+<li><strong>Wholesale</strong>: cafés, restaurants, and markets can reach us at
+  <a href="mailto:wholesale@germanbakingasheville.com" onclick="gtag('event', 'email_click', {email_to: 'info'});">wholesale@germanbakingasheville.com</a>.</li>
+<li><strong>Newsletter</strong>: occasional updates on new products and market schedule
+  changes, <a href="https://newsletter.germanbakingasheville.com">join here</a>.</li>
+<li><strong>Instagram</strong>: we post from the kitchen and the market stand as
+  <a href="https://www.instagram.com/3pmgermanbaking">@3pmgermanbaking</a>.</li>
+</ul></div>
+        </article>
+      </div>
+    </main>
+    <footer class="footer">
+  <div class="container">
+    <img src="/images/logo.png"
+         alt="3pm German Baking"
+         width="400"
+         height="400"
+         class="footer__logo">
+    <div class="footer__contact">
+      <a href="mailto:info@germanbakingasheville.com"
+         class="footer__email"
+         onclick="gtag('event', 'email_click', {email_to: 'info'});">info@germanbakingasheville.com</a>
+    </div>
+    <div class="footer__newsletter">
+      <a href="https://newsletter.germanbakingasheville.com"
+         class="footer__newsletter-link"
+         onclick="gtag('event', 'newsletter_footer_click');">Join our mailing list &rarr;</a>
+    </div>
+    <div class="footer__social">
+      <a href="https://facebook.com/3pmgermanbaking"
+         class="social-icon social-icon--facebook"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Follow us on Facebook"
+         title="Follow us on Facebook"
+         onclick="gtag('event', 'social_click', {network: 'facebook'});">
+        <img src="/images/facebook.svg" alt="" width="24" height="24">
+        <span class="social-icon__text">3pm German Baking</span>
+      </a>
+    </div>
+    <div class="footer__social">
+      <a href="https://instagram.com/3pmgermanbaking"
+         class="social-icon social-icon--instagram"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Follow us on Instagram @3pmgermanbaking"
+         title="Follow us on Instagram"
+         onclick="gtag('event', 'social_click', {network: 'instagram'});">
+        <img src="/images/instagram.svg" alt="" width="24" height="24">
+        <span class="social-icon__text">@3pmgermanbaking</span>
+      </a>
+    </div>
+    <p class="footer__legal">
+      <a href="/orders/">Manage your pre-order</a>
+      <span class="footer__separator">·</span>
+      <a href="/about.html">About</a>
+      <span class="footer__separator">·</span>
+      <a href="/faq.html">FAQ</a>
+      <span class="footer__separator">·</span>
+      <a href="/privacy.html">Privacy Policy</a>
+      <span class="footer__separator">·</span>
+      <a href="/terms.html">Terms of Service</a>
+    </p>
+    <p class="footer__copyright">© 2026 3pm German Baking.</p>
+    <p class="footer__copyright">All rights reserved.</p>
+  </div>
+</footer>
+  </body>
+</html>

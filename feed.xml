@@ -5,7 +5,7 @@
     <link>https://germanbakingasheville.com/blog/</link>
     <description>German baking traditions, Asheville food culture, and stories from our micro bakery in Western North Carolina.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 17 Oct 2026 15:39:39 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 13:02:11 +0000</lastBuildDate>
     <atom:link href="https://germanbakingasheville.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://germanbakingasheville.com/images/logo.png</url>
@@ -79,7 +79,12 @@ to reserve something for your leaf-weekend table.</p>]]></description>
       <media:content url="https://germanbakingasheville.com/images/star-coins-blog.jpg"
                      type="image/jpeg"/>
       
-      <description><![CDATA[<p>Selling <a href="/products/star-coins.html">Star Coins</a> at the market stand has led to
+      <description><![CDATA[<p><em>Quark-Ölteig</em>, quark-oil dough, is a German bakery staple, and a quick
+one: quark and oil take the place of yeast and long rising, and the dough
+goes straight from the bowl to the tray. It bakes into <em>Streuseltaler</em>,
+jam-and-fruit pastries with streusel on top, and it is the base of our
+<a href="/products/star-coins.html">Star Coins</a>.</p>
+<p>Selling <a href="/products/star-coins.html">Star Coins</a> at the market stand has led to
 the same conversation a few times now. Someone looks at the tray and asks what
 it is. I have been trying to explain it ever since, and the best I have come up
 with is this: at least to my American palate, it tastes like nothing I grew up
@@ -134,7 +139,12 @@ reserve a batch.</p>]]></description>
       <media:content url="https://germanbakingasheville.com/images/poppy-roll.jpg"
                      type="image/jpeg"/>
       
-      <description><![CDATA[<h2>Three Words, One Confusion</h2>
+      <description><![CDATA[<p>Strudel, streusel, and striezel are three different German baked goods.
+Strudel is a rolled pastry made of paper-thin dough wrapped around a
+filling. Streusel is not a pastry at all, it is the buttery crumb topping
+scattered over a cake. Striezel is a braided yeast bread, the name behind
+Christmas Stollen in Dresden.</p>
+<h2>Three Words, One Confusion</h2>
 <p>At the market I hear these words swapped all the time, and honestly, I mixed them up myself when I first started paying attention. It does not help that we sell both Apple Strudel and Apple Streusel, so the names sit right next to each other on the table. Saying them out loud feels like a tongue twister. And then <em>striezel</em> shows up as the curve ball. They sound like siblings. They are not.</p>
 <h2><em>Strudel</em></h2>
 <p><em>Strudel</em> means whirlpool, and the pastry lives up to the name. Dough is stretched paper-thin, brushed with butter, filled, and rolled into a spiral. Our <a href="/index.html#apple-strudel">Apple Strudel</a> is the classic version, and the <a href="/index.html#kraut-strudel">Kraut Strudel</a> is the savory spin. The thin, stretchy dough is the whole point. That is why strudel is one of the cakes we cannot make gluten-free.</p>
@@ -219,7 +229,11 @@ reserve a batch.</p>]]></description>
       <media:content url="https://germanbakingasheville.com/images/3pm-german-baking-68.jpg"
                      type="image/jpeg"/>
       
-      <description><![CDATA[<h2>A Thing You Notice</h2>
+      <description><![CDATA[<p><em>Kaffee und Kuchen</em>, coffee and cake, is the German daily ritual of sitting
+down for a cup of coffee and a slice of cake in the afternoon, usually
+around 3pm. It is a short daily break rather than a dessert course, and it
+is the reason our bakery is named 3pm German Baking.</p>
+<h2>A Thing You Notice</h2>
 <p>When I lived in Germany, I started noticing that cake was always on the display at cafés in the afternoon. Not for any special reason, just as a normal part of the day. At the time I did not think much about it, it was just how things were.</p>
 <h2>The Tradition</h2>
 <p>That timing has a name: <em>Kaffee und Kuchen</em>. Coffee and cake, every afternoon around 3pm. It is more of a daily rhythm for the older generation these days, but every German knows the association. No matter your age, you know that 3pm is when you might sit down for a slice of cake. It is not something everyone does every day anymore, but it is still part of the culture.</p>
@@ -456,7 +470,12 @@ cost = calculate_recipe_cost(
       <media:content url="https://germanbakingasheville.com/images/vanilla-sugar.jpg"
                      type="image/jpeg"/>
       
-      <description><![CDATA[<h2>The American Grocery Store Aisle</h2>
+      <description><![CDATA[<p><em>Puddingpulver</em>, German pudding powder, is cornstarch, sugar, and real
+vanilla or real chocolate. Stir it into hot milk and you have pudding.
+<em>Vanillezucker</em>, vanilla sugar, is fine sugar mixed with ground whole
+vanilla beans. Both are everyday pantry staples in Germany, and both are
+easy to make at home.</p>
+<h2>The American Grocery Store Aisle</h2>
 <p>Every time I walk down a baking aisle in an American grocery store, I find myself picking up boxes and reading the ingredient lists. It has become a habit, and it rarely makes me happy.</p>
 <p>I pick up a box of pudding mix and read the ingredient list: Yellow 5, artificial colors, artificial flavor. I put it back and pick up a packet of vanilla sugar, which is somehow no better: vanillin (synthetic vanilla) and a list of additives.</p>
 <p>In Germany, these are pantry staples, but the real version is what you make at home, not what you find on store shelves. I stood there in that American grocery store and realized that if I wanted the products I grew up with, I was going to have to make them myself.</p>
@@ -488,7 +507,12 @@ cost = calculate_recipe_cost(
       <media:content url="https://germanbakingasheville.com/images/cheesecake.jpg"
                      type="image/jpeg"/>
       
-      <description><![CDATA[<h2>The First Time I Heard "Quark"</h2>
+      <description><![CDATA[<p>Quark is a fresh German dairy product, somewhere between yogurt and cream
+cheese. Soured milk is warmed until it curdles, then strained, with nothing
+else added. German cheesecake, <em>Käsekuchen</em>, is baked with fat-free
+<em>Magerquark</em> instead of cream cheese, which is why it comes out lighter and
+tangier than the New York style.</p>
+<h2>The First Time I Heard "Quark"</h2>
 <p>When my wife, Mary, first sent me to a German grocery store to pick up quark, I stood in the dairy aisle completely lost.</p>
 <p>It wasn't yogurt. It wasn't sour cream. It wasn't cream cheese. It was an entire category of dairy I, as an American, had never encountered in my life. I stared at the tubs, texted Mary, and tried to match the label to whatever she'd described. That moment, the American husband fumbling through a Berlin supermarket, is where this story starts.</p>
 <h2>So What Actually Is Quark?</h2>

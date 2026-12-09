@@ -11,6 +11,12 @@ image: poppy-roll.jpg
 hide_featured_image: true
 ---
 
+Strudel, streusel, and striezel are three different German baked goods.
+Strudel is a rolled pastry made of paper-thin dough wrapped around a
+filling. Streusel is not a pastry at all, it is the buttery crumb topping
+scattered over a cake. Striezel is a braided yeast bread, the name behind
+Christmas Stollen in Dresden.
+
 ## Three Words, One Confusion
 
 At the market I hear these words swapped all the time, and honestly, I mixed them up myself when I first started paying attention. It does not help that we sell both Apple Strudel and Apple Streusel, so the names sit right next to each other on the table. Saying them out loud feels like a tongue twister. And then *striezel* shows up as the curve ball. They sound like siblings. They are not.
