@@ -7,7 +7,7 @@ excerpt: We sell Apple Strudel and Apple Streusel side by side, and people mix t
 meta_description: Strudel, streusel, and striezel sound alike but are three different German baked goods. We sell Apple Strudel and Apple Streusel, so here is a short field guide from 3pm German Baking in Asheville, NC.
 page_title: "Strudel vs Streusel vs Striezel: What Sets Them Apart"
 og_description: We sell Apple Strudel and Apple Streusel side by side, and people mix them up constantly, including myself. A quick field guide to strudel, streusel, and striezel.
-image: poppy-roll.jpg
+image: poppy-roll-christmas-market.jpg
 hide_featured_image: true
 ---
 
@@ -39,9 +39,9 @@ Streusel is also the word behind what Americans often call coffee cake. One item
 
 We do sell one: our [Poppy Roll](/products/poppy-roll.html) is a *Mohnstriezel*, yeast dough wrapped around sweet poppy seed filling. And to keep the confusion going, it is finished with almond streusel on top.
 
-Striezel is one of the newer ones I have tried. Mary has been baking Nutella Striezels and Poppy Striezels, and I like the poppy one best. Though some people may not. Either way, our Striezels are awesome.
+Striezel is one of the newer ones I have tried. Mary has been baking Nutella Striezels and Poppy Striezels, and I like the poppy one best. Though some people may not. Either way, our Striezels are awesome. In winter the Poppy Roll shares the table with the Christmas cookies at the holiday markets.
 
-![Poppy Roll, a Mohnstriezel with poppy seed filling](/images/poppy-roll.jpg)
+![Poppy Roll, a Mohnstriezel with poppy seed filling, on our holiday market table](/images/poppy-roll-christmas-market.jpg)
 
 ## Which One Do You Want?
 
