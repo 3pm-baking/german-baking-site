@@ -63,3 +63,5 @@ We answer questions about orders, custom cakes, and anything else.
   changes, [join here](https://newsletter.germanbakingasheville.com).
 - **Instagram**: we post from the kitchen and the market stand as
   [@3pmgermanbaking](https://www.instagram.com/3pmgermanbaking).
+- **Facebook**: find us at
+  [facebook.com/3pmgermanbaking](https://facebook.com/3pmgermanbaking).
