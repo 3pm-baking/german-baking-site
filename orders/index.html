@@ -2,14 +2,14 @@
 <html lang="en">
   <head>
     
-<!-- Analytics: GA4 loads immediately for visitors outside the EU/UK/Switzerland
+  <!-- Analytics: GA4 loads immediately for visitors outside the EU/UK/Switzerland
      (Google EU user consent policy). Visitors from those regions get a small
      opt-in banner; GA4 loads only if they accept. The country check is a
      cookieless request that returns only a country code. If the country can't
      be determined, we fail closed: no tracking, no banner. dataLayer and
      gtag() are always defined so inline event calls (footer links, popup,
      etc.) are safe no-ops for visitors who haven't opted in. -->
-<script>
+  <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 (function () {
@@ -21,6 +21,19 @@ function gtag(){dataLayer.push(arguments);}
     try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
   }
 
+  // Content grouping: one custom dimension so every report can split the
+  // site's jobs (read the blog vs browse products vs order a pre-order vs
+  // market info). Registered in GA4 Admin > Custom definitions as
+  // content_group (event scope, event parameter content_group).
+  function contentGroup(path) {
+    if (path === '/' || path === '/index.html') return 'home';
+    if (/^\/blog(\/|$)/.test(path)) return 'blog';
+    if (/^\/products(\/|$)/.test(path)) return 'products';
+    if (/^\/thanksgiving(\/|$)/.test(path)) return 'campaign';
+    if (/^\/(cart|orders|order-status)(\/|$)/.test(path)) return 'order';
+    return 'info';
+  }
+
   function loadGA() {
     if (window.__gaLoaded) return;
     window.__gaLoaded = true;
@@ -29,7 +42,7 @@ function gtag(){dataLayer.push(arguments);}
     s.src = 'https://www.googletagmanager.com/gtag/js?id=G-LSQR5YT04Y';
     document.head.appendChild(s);
     gtag('js', new Date());
-    gtag('config', 'G-LSQR5YT04Y');
+    gtag('config', 'G-LSQR5YT04Y', { content_group: contentGroup(location.pathname) });
   }
 
   function showBanner() {
@@ -82,7 +95,7 @@ function gtag(){dataLayer.push(arguments);}
     })
     .catch(function () {}); // fail closed
 })();
-</script>
+  </script>
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -213,6 +226,6 @@ function gtag(){dataLayer.push(arguments);}
   </div>
 </footer>
     <script>window.TAILGATE_API_BASE = "https://order.germanbakingasheville.com";</script>
-    <script src="/preorder.js?v=1796688534"></script>
+    <script src="/preorder.js?v=1796932346"></script>
   </body>
 </html>

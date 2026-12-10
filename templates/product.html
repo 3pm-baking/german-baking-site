@@ -35,7 +35,22 @@
                data-tg-add-group
                data-slug="{{ page.slug }}"
                hidden></div>
-          {% for section in page.sections %}
+          {# GA4 view_item: first step of the pre-order funnel. Payload shape
+             mirrors add_to_cart in preorder.js (item = slug, no items array)
+             so the funnel sync and reconciliation read one consistent shape.
+             gtag() is always defined (analytics partial) and pre-gtag.js calls
+             replay from dataLayer once GA loads, so no load-order guard. #}
+          <script>
+            if (window.gtag) {
+              gtag('event', 'view_item', {
+                item: {{ page.slug | tojson }},
+                item_name: {{ page.title | tojson }},
+                german_name: {{ page.german_name | tojson }}{% if page.price is not none %},
+                value: {{ page.price }}{% endif %}
+              });
+            }
+          </script>
+          {%- for section in page.sections %}
             <section class="product-detail__section">
               <h2>{{ section.title }}</h2>
               {% if section.type == 'allergens' %}

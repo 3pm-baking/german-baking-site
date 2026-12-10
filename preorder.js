@@ -556,6 +556,25 @@ async function initCartPage() {
   try {
     const cart = reconcileCart(tgCartLoad(), availability);
     renderCart(root, cart, availability);
+    // GA4 view_cart: fired once per cart page load, not on every re-render
+    // (quantity steppers re-render the table). Empty carts are not reported.
+    // Prices come from the same availability the table renders, so value
+    // matches the displayed pre-tax total. Payload shape mirrors add_to_cart.
+    if (window.gtag && cart.cart.items.length > 0) {
+      let value = 0;
+      const items = cart.cart.items.map((line) => {
+        const item = findItemAnywhere(availability, line.slug);
+        const unit = item && item.units.find((u) => u.name === line.unit);
+        if (unit) value += (unit.price_cents * line.qty) / 100;
+        return {
+          item: line.slug,
+          unit: line.unit,
+          quantity: line.qty,
+          ...(item ? { item_name: item.name } : {}),
+        };
+      });
+      window.gtag("event", "view_cart", { items: items, value: value });
+    }
   } catch (err) {
     window.TG_INIT_ERR = String(err && err.stack || err);
     throw err;

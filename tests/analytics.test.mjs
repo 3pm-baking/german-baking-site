@@ -177,6 +177,40 @@ test("removing from the cart fires nothing", async () => {
   await page.close();
 });
 
+// --- view_cart ---------------------------------------------------------------
+
+test("view_cart fires once per cart page load with lines and value", async () => {
+  // Fired at init, not per re-render: the table re-renders on every quantity
+  // change, so a render-time event would count steppers, not shoppers.
+  const page = await filledCart();
+  await page.settle();
+
+  const carts = page.eventsNamed("view_cart");
+  assert.equal(carts.length, 1);
+  assert.deepEqual(plain(carts[0].payload), {
+    items: [
+      { item: "german-cheesecake", unit: "slice", quantity: 2, item_name: "German Cheesecake" },
+      { item: "apple-streusel", unit: "slice", quantity: 1, item_name: "Apple Streusel" },
+    ],
+    value: 19, // 2x $6.00 + 1x $7.00, same units the cart table displays
+  });
+  await page.close();
+});
+
+test("view_cart does not fire for an empty cart", async () => {
+  // An empty cart is a page view, not a funnel step.
+  const page = mount({
+    page: "cart",
+    routes: { "GET /api/v1/availability": availability() },
+    globals: { TAILGATE_MARKETS: marketsMap() },
+    cart: { items: [] },
+  });
+  await page.settle();
+
+  assert.equal(page.eventsNamed("view_cart").length, 0);
+  await page.close();
+});
+
 // --- checkout_click ---------------------------------------------------------
 
 test("checkout_click reports the number of cart LINES, not units", async () => {
