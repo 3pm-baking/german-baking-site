@@ -23,7 +23,7 @@ We want everything we bake to feel hand-made and small-batch, like it came out o
 
 ## The Ones That Translate
 
-Lemon Cake was the easy one. The recipe is Grandma Elbach's, and it took to a blend of gluten-free flour, almond flour, and corn starch without losing anything. The lemon does the rest, and the cake is naturally dairy-free too. You can see it on [our lemon cake page](/products/lemon-cake.html).
+Lemon Cake was the easy one. The recipe is Oma Anneliese's, and it took to a blend of gluten-free flour, almond flour, and corn starch without losing anything. The lemon does the rest, and the cake is naturally dairy-free too. You can see it on [our lemon cake page](/products/lemon-cake.html).
 
 A lot of our cakes work this way. [German Cheesecake](/products/german-cheesecake.html), *Donauwelle*, the summer sheet cakes. When a swap works, you will not taste the difference, because we would not sell it if you could.
 
