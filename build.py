@@ -515,9 +515,7 @@ def load_locations(content_dir: Path) -> list:
     for loc in locations:
         name = loc["name"]
         current = latest.get(name)
-        if current is None or (loc["end_date"] or date.min) > (
-            current["end_date"] or date.min
-        ):
+        if current is None or (loc["end_date"] or date.min) > (current["end_date"] or date.min):
             if current is not None:
                 print(f"  (dropping older season of {name})")
             latest[name] = loc
@@ -674,12 +672,8 @@ def build_market_calendars(locations_dir: Path) -> list[dict]:
                 if d.month != m:
                     week.append({"day": None, "kind": None, "markets": []})
                 else:
-                    regular_kind = _classify_cell(
-                        d, [e["schedule"] for e in schedules if e not in popup_schedules]
-                    )
-                    is_popup = any(
-                        _is_market_day(d, e["schedule"]) for e in popup_schedules
-                    )
+                    regular_kind = _classify_cell(d, [e["schedule"] for e in schedules if e not in popup_schedules])
+                    is_popup = any(_is_market_day(d, e["schedule"]) for e in popup_schedules)
                     if is_popup and regular_kind == "active":
                         kind = regular_kind  # regular market day wins styling
                     elif is_popup:
@@ -698,8 +692,7 @@ def build_market_calendars(locations_dir: Path) -> list[dict]:
         })
 
     popup_note = f" (incl. {popup_date_count} pop-up date(s))" if popup_date_count else ""
-    print(f"Built market calendars for {months[0]['month_name']} and "
-          f"{months[1]['month_name']}{popup_note}")
+    print(f"Built market calendars for {months[0]['month_name']} and {months[1]['month_name']}{popup_note}")
     return months
 
 
@@ -1085,6 +1078,10 @@ def parse_product(filepath: Path) -> dict:
     raw = yaml.safe_load(filepath.read_text(encoding="utf-8"))
     if not raw:
         raise ValueError(f"File {filepath} is empty or invalid YAML")
+    if not raw.get("slug"):
+        # sync_products.py strips the slug field when writing synced files;
+        # derive it from the filename the same way its build_slug_index does.
+        raw["slug"] = re.sub(r"^\d+-", "", filepath.stem)
     product = Product.model_validate(raw)
     data = product.model_dump(mode="json")
     # has_page is a computed property — model_dump drops it, but templates
