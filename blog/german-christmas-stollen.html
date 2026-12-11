@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  
+  <!-- Analytics: GA4 loads immediately for visitors outside the EU/UK/Switzerland
+     (Google EU user consent policy). Visitors from those regions get a small
+     opt-in banner; GA4 loads only if they accept. The country check is a
+     cookieless request that returns only a country code. If the country can't
+     be determined, we fail closed: no tracking, no banner. dataLayer and
+     gtag() are always defined so inline event calls (footer links, popup,
+     etc.) are safe no-ops for visitors who haven't opted in. -->
+  <script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+(function () {
+  var CONSENT_KEY = 'analytics-consent';
+  // EEA member states + UK + Switzerland. Cloudflare reports the UK as "GB".
+  var RESTRICTED = /^(AT|BE|BG|HR|CY|CZ|DK|EE|FI|FR|DE|GR|HU|IE|IT|LV|LT|LU|MT|NL|PL|PT|RO|SK|SI|ES|SE|IS|LI|NO|GB|CH|EU)$/;
+
+  function storedConsent() {
+    try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; }
+  }
+
+  // Content grouping: one custom dimension so every report can split the
+  // site's jobs (read the blog vs browse products vs order a pre-order vs
+  // market info). Registered in GA4 Admin > Custom definitions as
+  // content_group (event scope, event parameter content_group).
+  function contentGroup(path) {
+    if (path === '/' || path === '/index.html') return 'home';
+    if (/^\/blog(\/|$)/.test(path)) return 'blog';
+    if (/^\/products(\/|$)/.test(path)) return 'products';
+    if (/^\/thanksgiving(\/|$)/.test(path)) return 'campaign';
+    if (/^\/(cart|orders|order-status)(\/|$)/.test(path)) return 'order';
+    return 'info';
+  }
+
+  function loadGA() {
+    if (window.__gaLoaded) return;
+    window.__gaLoaded = true;
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=G-LSQR5YT04Y';
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', 'G-LSQR5YT04Y', { content_group: contentGroup(location.pathname) });
+  }
+
+  function showBanner() {
+    var bar = document.createElement('div');
+    bar.setAttribute('role', 'dialog');
+    bar.setAttribute('aria-label', 'Analytics consent');
+    bar.style.cssText = 'position:fixed;left:16px;right:16px;bottom:16px;' +
+      'max-width:520px;margin:0 auto;padding:16px 20px;z-index:9999;' +
+      'background:#1a1a1a;color:#f5f1e8;border-radius:8px;' +
+      'font-family:Inter,sans-serif;font-size:14px;line-height:1.5;' +
+      'box-shadow:0 4px 16px rgba(0,0,0,.25);';
+    bar.innerHTML =
+      '<p style="margin:0 0 12px;">We use Google Analytics to see which ' +
+      'pages and recipes are popular. Nothing is sold or shared, and no ads ' +
+      'are personalized. May we measure your visit?</p>';
+    var row = document.createElement('div');
+    row.style.cssText = 'display:flex;gap:8px;justify-content:flex-end;';
+    var decline = document.createElement('button');
+    decline.textContent = 'No thanks';
+    decline.style.cssText = 'padding:6px 14px;border-radius:6px;' +
+      'border:1px solid #f5f1e8;background:transparent;color:#f5f1e8;' +
+      'cursor:pointer;font-size:14px;';
+    var allow = document.createElement('button');
+    allow.textContent = 'Allow';
+    allow.style.cssText = 'padding:6px 14px;border-radius:6px;' +
+      'border:1px solid #f5f1e8;background:#f5f1e8;color:#1a1a1a;' +
+      'cursor:pointer;font-size:14px;';
+    row.appendChild(decline);
+    row.appendChild(allow);
+    bar.appendChild(row);
+    document.body.appendChild(bar);
+    function choose(value) {
+      try { localStorage.setItem(CONSENT_KEY, value); } catch (e) {}
+      bar.remove();
+      if (value === 'granted') loadGA();
+    }
+    allow.addEventListener('click', function () { choose('granted'); });
+    decline.addEventListener('click', function () { choose('denied'); });
+  }
+
+  fetch('https://www.cloudflare.com/cdn-cgi/trace')
+    .then(function (r) { return r.text(); })
+    .then(function (t) {
+      var m = t.match(/^loc=(\w{2,3})$/m);
+      if (!m) return; // fail closed: unknown country, no tracking
+      if (!RESTRICTED.test(m[1])) { loadGA(); return; }
+      var consent = storedConsent();
+      if (consent === 'granted') loadGA();
+      else if (consent !== 'denied') showBanner();
+    })
+    .catch(function () {}); // fail closed
+})();
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="What is stollen? The German Christmas fruit bread (Christstollen) explained: Dresden history, why it keeps for weeks, and Oma Anneliese&#39;s Stollen baked in Asheville, NC.">
+  <meta name="author" content="William">
+  <meta name="robots" content="max-image-preview:large">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="3pm German Baking">
+  <meta property="og:title" content="What Is Stollen? Christstollen, the German Christmas Fruit Bread">
+  <meta property="og:description" content="German Christmas stollen is an Advent loaf that keeps for weeks. Its history runs through Dresden&#39;s Striezelmarkt, and ours is Oma Anneliese&#39;s recipe, at our holiday market tables now.">
+  <meta property="og:url"
+        content="https://germanbakingasheville.com/blog/german-christmas-stollen.html">
+  
+    <meta property="og:image"
+          content="https://germanbakingasheville.com/images/stollen-christmas-market.jpg">
+  
+  <meta property="og:image:width" content="400">
+  <meta property="og:image:height" content="400">
+  <meta property="og:image:alt"
+        content="3pm German Baking — authentic German baking in Asheville, NC">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What Is Stollen? Christstollen, the German Christmas Fruit Bread">
+  <meta name="twitter:description" content="German Christmas stollen is an Advent loaf that keeps for weeks. Its history runs through Dresden&#39;s Striezelmarkt, and ours is Oma Anneliese&#39;s recipe, at our holiday market tables now.">
+  
+    <meta name="twitter:image"
+          content="https://germanbakingasheville.com/images/stollen-christmas-market.jpg">
+  
+  <meta name="twitter:image:alt"
+        content="3pm German Baking — authentic German baking in Asheville, NC">
+  <meta property="article:published_time"
+        content="2026-12-10T00:00:00-05:00">
+  <meta property="article:modified_time"
+        content="2026-12-10T00:00:00-05:00">
+  <meta property="article:author" content="William">
+  
+  <link rel="canonical"
+        href="https://germanbakingasheville.com/blog/german-christmas-stollen.html">
+  <link rel="alternate"
+        type="application/rss+xml"
+        href="/feed.xml"
+        title="3pm German Baking Blog">
+  <title>What Is Stollen? Christstollen, the German Christmas Fruit Bread</title>
+  <link rel="icon" type="image/png" href="../images/logo.png">
+  <link rel="apple-touch-icon" href="../images/logo.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+        media="print"
+        onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap">
+  </noscript>
+  <link rel="stylesheet" href="../styles.min.css">
+  
+  <meta name="theme-color" content="#1a1a1a">
+  <!-- Article Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "inLanguage": "en-US",
+    "headline": "What Is Stollen? The German Christmas Fruit Bread",
+    "description": "German Christmas stollen is an Advent loaf that keeps for weeks. Its history runs through Dresden\u0027s Striezelmarkt, and ours is Oma Anneliese\u0027s recipe, at our holiday market tables now.",
+    "image": "https://germanbakingasheville.com/images/stollen-christmas-market.jpg",
+    "datePublished": "2026-12-10T00:00:00-05:00",
+    "dateModified": "2026-12-10T00:00:00-05:00",
+    "author": {
+      "@type": "Person",
+      "name": "William",
+      "url": "https://germanbakingasheville.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "3pm German Baking",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://germanbakingasheville.com/images/logo.png"
+      },
+      "sameAs": [
+        "https://instagram.com/3pmgermanbaking"
+      ]
+    },
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https://germanbakingasheville.com/blog/german-christmas-stollen.html"
+    }
+    
+    ,"wordCount": 389
+    ,"contentLocation": {
+      "@type": "Place",
+      "name": "Asheville, North Carolina",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Asheville",
+        "addressRegion": "NC",
+        "addressCountry": "US"
+      }
+    }
+  }
+  </script>
+  <!-- Breadcrumb Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://germanbakingasheville.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Blog",
+        "item": "https://germanbakingasheville.com/blog/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "What Is Stollen? The German Christmas Fruit Bread",
+        "item": "https://germanbakingasheville.com/blog/german-christmas-stollen.html"
+      }
+    ]
+  }
+  </script>
+</head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header class="blog-header">
+  <div class="container">
+    <a href="./" class="blog-header__back">← Back to Blog</a>
+    <a href="../index.html" class="blog-header__logo-link">
+      <img src="../images/logo.png"
+           alt="3pm German Baking"
+           width="400"
+           height="400"
+           class="blog-header__logo">
+    </a>
+  </div>
+</header>
+    <main id="main-content" class="blog-post">
+      <div class="container container--narrow">
+        <article>
+          <header class="blog-post__header">
+            <h1 class="blog-post__title">What Is Stollen? The German Christmas Fruit Bread</h1>
+            <div class="blog-post__meta">
+              <time class="blog-post__date" datetime="2026-12-10">December 10, 2026</time>
+              <span class="blog-post__separator">·</span>
+              <span class="blog-post__author">William</span>
+              <span class="blog-post__separator">·</span>
+              <span class="blog-post__reading-time">2 min read</span>
+            </div>
+            <div class="divider">
+              <span class="divider__icon">✿</span>
+            </div>
+          </header>
+          
+          <div class="blog-post__content"><p>Stollen is the classic German Christmas fruit bread. A dense, buttery yeast
+loaf gets packed with rum-soaked raisins, almonds, and candied peel, then
+covered in powdered sugar. In Germany it appears every Advent under its most
+common name, <em>Christstollen</em>, and it is the Stollen we bake at 3pm German
+Baking in Asheville: <a href="/products/oma-annelieses-stollen.html">Oma Anneliese's
+Stollen</a>.</p>
+<h2>What You Are Looking At</h2>
+<p>A Stollen is a long, folded loaf, heavy for its size and white with powdered
+sugar on the outside. Inside, the crumb is yellow and dense, threaded with
+dark raisins and bits of candied lemon and orange peel. Sliced almonds run
+through it too. The rum soaks into the fruit ahead of baking, which is part
+of why the loaf keeps so long.</p>
+<h2>The Dresden Story</h2>
+<p>The Dresden connection has come up here before. The short version:
+<em>Striezel</em> is the old word for the Christmas stollen, and Dresden's
+Christmas market is the <em>Striezelmarkt</em> because of it, first held in 1434,
+which makes it the oldest documented Christmas market in Germany. The
+<a href="/blog/strudel-vs-streusel-vs-striezel.html">field guide to that word family</a>
+covers the rest.</p>
+<p>What I have not covered is the butter. Early stollen was a plain Advent
+fasting bread of flour, yeast, and water, because church rules banned
+butter and milk during the fast. In 1491 the Pope gave Saxony permission in
+a letter Germans still call the <em>Butterbrief</em>, and stollen has been rich
+ever since.</p>
+<h2>Why It Keeps for Weeks</h2>
+<p>This is the part I keep telling people at our market stand. Stollen is an
+Advent loaf. It keeps for weeks, and German families slice it slowly through
+the whole holiday season: a piece with afternoon coffee, or as a gift for
+friends and neighbors. Toasted with butter is the classic second-day
+treatment. A whole loaf feeds a crowd, which is why we also cut a half loaf
+for smaller households.</p>
+<h2>Oma Anneliese's Stollen</h2>
+<p>Our Stollen is Oma Anneliese's recipe, and her recipes stand behind several
+of our most beloved bakes, including our <a href="/products/lemon-cake.html">Lemon
+Cake</a>. Hers has rum-soaked raisins, sliced
+almonds, and candied lemon and orange peel in plenty of butter.</p>
+<p><img alt="Oma Anneliese's Stollen loaves wrapped at our holiday market
+table" src="/images/stollen-christmas-market.jpg" /></p>
+<p>You can find <a href="/products/oma-annelieses-stollen.html">Oma Anneliese's
+Stollen</a> at our holiday market tables
+this season, including the Kringle Holiday Market and the Black Mountain
+Tailgate Market. If you want a whole or half loaf set aside, <a href="/index.html#find-us">find
+us</a> or contact us directly.</p></div>
+          
+          <div class="share-bar" aria-label="Share this article">
+  <div class="share-bar__buttons">
+    <span class="share-bar__label">Share</span>
+    <a href="https://twitter.com/intent/tweet?text=What%20Is%20Stollen%3F%20The%20German%20Christmas%20Fruit%20Bread&url=https://germanbakingasheville.com/blog/german-christmas-stollen.html"
+       class="share-bar__button share-bar__button--twitter"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Share on X (Twitter)">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+      </svg>
+    </a>
+    <a href="https://www.facebook.com/sharer/sharer.php?u=https://germanbakingasheville.com/blog/german-christmas-stollen.html"
+       class="share-bar__button share-bar__button--facebook"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Share on Facebook">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+      </svg>
+    </a>
+    
+      <a href="https://pinterest.com/pin/create/button/?url=https://germanbakingasheville.com/blog/german-christmas-stollen.html&description=What%20Is%20Stollen%3F%20The%20German%20Christmas%20Fruit%20Bread&media=https://germanbakingasheville.com/images/stollen-christmas-market.jpg"
+         class="share-bar__button share-bar__button--pinterest"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Pin on Pinterest">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 0C5.372 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.442.218-.935 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.17-2.914 1.023 0 1.517.768 1.517 1.688 0 1.029-.655 2.568-.993 3.992-.282 1.195.597 2.168 1.775 2.168 2.13 0 3.768-2.247 3.768-5.488 0-2.87-2.061-4.876-5.007-4.876-3.41 0-5.41 2.558-5.41 5.202 0 1.027.395 2.132.89 2.732a.36.36 0 01.082.344c-.09.377-.293 1.193-.332 1.36-.053.218-.174.264-.4.159-1.492-.694-2.424-2.875-2.424-4.628 0-3.77 2.737-7.233 7.892-7.233 4.144 0 7.365 2.953 7.365 6.9 0 4.119-2.595 7.434-6.198 7.434-1.21 0-2.348-.629-2.737-1.372 0 0-.599 2.281-.744 2.84-.27 1.039-1 2.34-1.487 3.135A11.948 11.948 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z" />
+        </svg>
+      </a>
+    
+    <a href="mailto:?subject=What%20Is%20Stollen%3F%20The%20German%20Christmas%20Fruit%20Bread&body=https://germanbakingasheville.com/blog/german-christmas-stollen.html"
+       class="share-bar__button share-bar__button--email"
+       aria-label="Share via email">
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.5"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+        <rect x="2" y="4" width="20" height="16" rx="2" />
+        <path d="M22 4L12 13 2 4" />
+      </svg>
+    </a>
+    <button type="button"
+            class="share-bar__button share-bar__button--copy"
+            aria-label="Copy link"
+            title="Copy link">
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.5"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+        <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" />
+        <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" />
+      </svg>
+      <span class="share-bar__copied">Copied!</span>
+    </button>
+    <button type="button"
+            class="share-bar__button share-bar__button--native"
+            aria-label="Share"
+            title="Share">
+      <svg viewBox="0 0 24 24"
+           fill="none"
+           stroke="currentColor"
+           stroke-width="1.5"
+           stroke-linecap="round"
+           stroke-linejoin="round">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98" />
+      </svg>
+    </button>
+  </div>
+  <p class="share-bar__instagram">
+    Share on Instagram? Tag us <a href="https://instagram.com/3pmgermanbaking"
+    target="_blank"
+    rel="noopener noreferrer">@3pmgermanbaking</a>, we'd love to see it!
+  </p>
+</div>
+<script>
+(function() {
+  var copyBtn = document.querySelector('.share-bar__button--copy');
+  var nativeBtn = document.querySelector('.share-bar__button--native');
+  var url = 'https://germanbakingasheville.com/blog/german-christmas-stollen.html';
+  var title = "What Is Stollen? The German Christmas Fruit Bread";
+
+  if (navigator.share) {
+    nativeBtn.style.display = '';
+    nativeBtn.addEventListener('click', function() {
+      navigator.share({ title: title, url: url }).catch(function() {});
+    });
+  }
+
+  copyBtn.addEventListener('click', function() {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function() {
+        copyBtn.classList.add('share-bar__button--copied');
+        setTimeout(function() { copyBtn.classList.remove('share-bar__button--copied'); }, 2000);
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      copyBtn.classList.add('share-bar__button--copied');
+      setTimeout(function() { copyBtn.classList.remove('share-bar__button--copied'); }, 2000);
+    }
+  });
+})();
+</script>
+        </article>
+      </div>
+    </main>
+    <footer class="footer">
+  <div class="container">
+    <img src="/images/logo.png"
+         alt="3pm German Baking"
+         width="400"
+         height="400"
+         class="footer__logo">
+    <div class="footer__contact">
+      <a href="mailto:info@germanbakingasheville.com"
+         class="footer__email"
+         onclick="gtag('event', 'email_click', {email_to: 'info'});">info@germanbakingasheville.com</a>
+    </div>
+    <div class="footer__newsletter">
+      <a href="https://newsletter.germanbakingasheville.com"
+         class="footer__newsletter-link"
+         onclick="gtag('event', 'newsletter_footer_click');">Join our mailing list &rarr;</a>
+    </div>
+    <div class="footer__social">
+      <a href="https://facebook.com/3pmgermanbaking"
+         class="social-icon social-icon--facebook"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Follow us on Facebook"
+         title="Follow us on Facebook"
+         onclick="gtag('event', 'social_click', {network: 'facebook'});">
+        <img src="/images/facebook.svg" alt="" width="24" height="24">
+        <span class="social-icon__text">3pm German Baking</span>
+      </a>
+    </div>
+    <div class="footer__social">
+      <a href="https://instagram.com/3pmgermanbaking"
+         class="social-icon social-icon--instagram"
+         target="_blank"
+         rel="noopener noreferrer"
+         aria-label="Follow us on Instagram @3pmgermanbaking"
+         title="Follow us on Instagram"
+         onclick="gtag('event', 'social_click', {network: 'instagram'});">
+        <img src="/images/instagram.svg" alt="" width="24" height="24">
+        <span class="social-icon__text">@3pmgermanbaking</span>
+      </a>
+    </div>
+    <p class="footer__legal">
+      <a href="/orders/">Manage your pre-order</a>
+      <span class="footer__separator">·</span>
+      <a href="/about.html">About</a>
+      <span class="footer__separator">·</span>
+      <a href="/faq.html">FAQ</a>
+      <span class="footer__separator">·</span>
+      <a href="/privacy.html">Privacy Policy</a>
+      <span class="footer__separator">·</span>
+      <a href="/terms.html">Terms of Service</a>
+    </p>
+    <p class="footer__copyright">© 2026 3pm German Baking.</p>
+    <p class="footer__copyright">All rights reserved.</p>
+  </div>
+</footer>
+    
+  </body>
+</html>

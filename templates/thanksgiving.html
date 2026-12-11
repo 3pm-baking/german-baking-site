@@ -12,7 +12,8 @@
           content="Thanksgiving Cakes | 3pm German Baking — Asheville, NC">
     <meta property="og:description"
           content="Whole gluten-free cakes for your Thanksgiving table. Baked from scratch, delivered frozen. Thaw, serve, done.">
-    <meta property="og:url" content="https://germanbakingasheville.com/thanksgiving/">
+    <meta property="og:url"
+          content="https://germanbakingasheville.com/thanksgiving/">
     <meta property="og:image"
           content="https://germanbakingasheville.com/images/thanksgiving-og.jpg">
     <meta property="og:image:width" content="1200">
@@ -29,7 +30,8 @@
           content="https://germanbakingasheville.com/images/thanksgiving-og.jpg">
     <meta name="twitter:image:alt"
           content="A slice of German cheesecake beside the words Thanksgiving Cakes, order by Nov 22">
-    <link rel="canonical" href="https://germanbakingasheville.com/thanksgiving/">
+    <link rel="canonical"
+          href="https://germanbakingasheville.com/thanksgiving/">
     <title>Thanksgiving Cakes | 3pm German Baking — Asheville, NC</title>
     <link rel="icon" type="image/png" href="/images/logo.png">
     <link rel="apple-touch-icon" href="/images/logo.png">
@@ -148,22 +150,17 @@
           </div>
         </div>
       </section>
-
       <section class="products">
         <div class="container">
           {% if thanksgiving_open %}
-          <h2 class="text-center" id="menu">The Menu</h2>
+            <h2 class="text-center" id="menu">The Menu</h2>
           {% else %}
-          <h2 class="text-center">This Year's Menu</h2>
+            <h2 class="text-center">This Year's Menu</h2>
           {% endif %}
           <div class="divider">
             <span class="divider__icon">✿</span>
           </div>
-          {% if thanksgiving_open %}
-          <p class="available-now__intro">
-            Whole cakes only. Thawing instructions are on every label.
-          </p>
-          {% endif %}
+          {% if thanksgiving_open %}<p class="available-now__intro">Whole cakes only. Thawing instructions are on every label.</p>{% endif %}
           <div class="products__grid">
             {# Whole cakes only — the drop lets the server refuse slices; this
                attribute keeps the slice steppers off the holiday page. #}
@@ -174,35 +171,43 @@
           </div>
         </div>
       </section>
-
       <section class="thanks-order">
         <div class="container">
           {% if thanksgiving_open %}
-          <div class="thanks-order-box">
-            <h2>Order Before Thanksgiving</h2>
-            <p><strong>Last day to order: {{ order_close }}.</strong></p>
-            <p>Pickup at our market stand, or delivery to your door, by
-              {{ pickup_day }}.</p>
-            <p>The order window shuts a few days before Thanksgiving so we
-              have time to bake, and it may close sooner if the cakes sell
-              out.</p>
-          </div>
+            <div class="thanks-order-box">
+              <h2>Order Before Thanksgiving</h2>
+              <p>
+                <strong>Last day to order: {{ order_close }}.</strong>
+              </p>
+              <p>
+                Pickup at our market stand, or delivery to your door, by
+                {{ pickup_day }}.
+              </p>
+              <p>
+                The order window shuts a few days before Thanksgiving so we
+                have time to bake, and it may close sooner if the cakes sell
+                out.
+              </p>
+            </div>
           {% else %}
-          <div class="thanks-closed">
-            <h2>See You Next November</h2>
-            <p>Thanksgiving preorders are closed. Thank you to everyone who
-              ordered this year.</p>
-            <p>We'll take orders again next fall. You're warmly welcome to
-              find us at the farmers market before then.</p>
-            <a href="https://newsletter.germanbakingasheville.com"
-               class="btn"
-               onclick="gtag('event', 'newsletter_cta_click');">Join our
+            <div class="thanks-closed">
+              <h2>See You Next November</h2>
+              <p>
+                Thanksgiving preorders are closed. Thank you to everyone who
+                ordered this year.
+              </p>
+              <p>
+                We'll take orders again next fall. You're warmly welcome to
+                find us at the farmers market before then.
+              </p>
+              <a href="https://newsletter.germanbakingasheville.com"
+                 class="btn"
+                 onclick="gtag('event', 'newsletter_cta_click');">Join our
               mailing list for the announcement &rarr;</a>
-          </div>
+            </div>
           {% endif %}
         </div>
       </section>
-
       <section class="thanks-faq">
         <div class="container">
           <h2 class="text-center">Good to Know</h2>
@@ -211,26 +216,33 @@
           </div>
           <details>
             <summary>Why frozen?</summary>
-            <p>German cakes freeze beautifully, it keeps us from baking out of
+            <p>
+              German cakes freeze beautifully, it keeps us from baking out of
               panic the night before, and it lets you stash dessert days early.
-              Thawing instructions are provided on every label.</p>
+              Thawing instructions are provided on every label.
+            </p>
           </details>
           <details>
             <summary>Can I order slices?</summary>
-            <p>Thanksgiving is whole cakes only. Slices are always available at
-              our farmers market stand.</p>
+            <p>
+              Thanksgiving is whole cakes only. Slices are always available at
+              our farmers market stand.
+            </p>
           </details>
           <details>
             <summary>What does pickup look like?</summary>
-            <p>Pickup is at our market stand. After checkout you get an email
+            <p>
+              Pickup is at our market stand. After checkout you get an email
               with the exact stand details and window. Home delivery is quoted
-              at checkout based on your address.</p>
+              at checkout based on your address.
+            </p>
           </details>
           <details>
             <summary>I need more than the site allows, or something not on the list.</summary>
-            <p>Email <a
-              href="mailto:mary@germanbakingasheville.com">mary@germanbakingasheville.com</a>
-              and we'll see what we can do.</p>
+            <p>
+              Email <a href="mailto:mary@germanbakingasheville.com">mary@germanbakingasheville.com</a>
+              and we'll see what we can do.
+            </p>
           </details>
         </div>
       </section>
