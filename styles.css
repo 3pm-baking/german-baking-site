@@ -553,6 +553,12 @@ section {
   font-weight: 500;
 }
 
+/* Between-seasons block: fills the market-calendar space off-season. */
+.offseason__intro {
+  max-width: 42rem;
+  margin: 0 auto var(--spacing-md);
+}
+
 .find-us__social {
   display: flex;
   justify-content: center;

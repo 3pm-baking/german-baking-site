@@ -218,11 +218,20 @@
           <div class="divider">
             <span class="divider__icon">✿</span>
           </div>
-          <p class="available-now__intro">
-            What we're baking this season at the markets. Reserve ahead, pay
-            online, and pick up at our booth. A few favorites stay in the
-            freezer year-round.
-          </p>
+          {% if off_season %}
+            <p class="available-now__intro">
+              Market season has ended for the year. We're baking whole cakes
+              for delivery around Asheville this winter — order a whole cake
+              below and pick your delivery day at checkout. Slices return
+              with the markets in spring.
+            </p>
+          {% else %}
+            <p class="available-now__intro">
+              What we're baking this season at the markets. Reserve ahead, pay
+              online, and pick up at our booth. A few favorites stay in the
+              freezer year-round.
+            </p>
+          {% endif %}
           {# Always visible, even when no drop is open (the add-to-cart
              controls hide themselves then): cancelling an order must never
              depend on the site being in a selling state. #}
@@ -400,7 +409,58 @@
               {% endfor %}
             </div>
           {% endif %}
-          {% if market_calendars %}
+          {% if off_season %}
+            <h3 class="find-us__subheading">Between Market Seasons</h3>
+            <p class="find-us__option-text offseason__intro">
+              Our market days above have wrapped up for the year &mdash; thank
+              you for a great season. The booths reopen in spring, and the
+              exact dates will appear here as soon as they're set. Until
+              then, the kitchen keeps baking:
+            </p>
+            <div class="find-us__options">
+              <div class="find-us__option">
+                <h4 class="find-us__option-heading">Whole Cakes by Delivery</h4>
+                <p class="find-us__option-text">
+                  Off-season, we bake whole cakes (and pantry favorites) for
+                  <strong>delivery throughout the Asheville area</strong> &mdash;
+                  no slices until the markets return. Order a whole cake under
+                  <a href="#products">Available Now</a> and choose your delivery
+                  day at checkout, or email us and we'll arrange it.
+                </p>
+                <p class="find-us__option-text">
+                  <a href="mailto:info@germanbakingasheville.com"
+                     class="find-us__email"
+                     onclick="gtag('event', 'email_click', {email_to: 'info'});">info@germanbakingasheville.com</a>
+                </p>
+              </div>
+              <div class="find-us__option">
+                <h4 class="find-us__option-heading">Custom &amp; Private Orders</h4>
+                <p class="find-us__option-text">
+                  Birthdays, dinner parties, a standing weekly cake &mdash;
+                  the off-season is a good time for both. Tell us what you're
+                  picturing and we'll bake it.
+                </p>
+                <p class="find-us__option-text">
+                  <a href="mailto:info@germanbakingasheville.com"
+                     class="find-us__email"
+                     onclick="gtag('event', 'email_click', {email_to: 'info'});">info@germanbakingasheville.com</a>
+                </p>
+              </div>
+              <div class="find-us__option">
+                <h4 class="find-us__option-heading">First to Know</h4>
+                <p class="find-us__option-text">
+                  Spring market dates, first bakes of the season, and anything
+                  special in between &mdash; join the mailing list and you'll
+                  hear it here first.
+                </p>
+                <p class="find-us__option-text">
+                  <a href="https://newsletter.germanbakingasheville.com"
+                     class="newsletter-cta__link"
+                     onclick="gtag('event', 'newsletter_cta_click');">Join Our Mailing List &rarr;</a>
+                </p>
+              </div>
+            </div>
+          {% elif market_calendars %}
             <h3 class="find-us__subheading">Market Calendar</h3>
             <div class="market-calendars">
               {% for cal in market_calendars %}

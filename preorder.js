@@ -286,11 +286,24 @@ async function initAddToCartButtons() {
   const groups = document.querySelectorAll("[data-tg-add-group]");
   for (const group of groups) {
     const slug = group.dataset.slug;
-    const drop = availability.drops.find(
-      (d) =>
-        d["items"].some((i) => i.slug === slug) &&
-        d.fulfillment_options.some((o) => o.type === "pickup" && o.status === "open")
-    );
+    // An open pickup drop wins; off-season the only open drops are
+    // delivery-only (whole/each), and their steppers must still render —
+    // a unit counts there only when the drop can actually deliver it.
+    const openFor = (d, type) =>
+      d["items"].some((i) => i.slug === slug) &&
+      d.fulfillment_options.some((o) => o.type === type && o.status === "open");
+    let viaDelivery = false;
+    let drop = availability.drops.find((d) => openFor(d, "pickup"));
+    if (!drop) {
+      drop = availability.drops.find(
+        (d) =>
+          openFor(d, "delivery") &&
+          d["items"]
+            .find((i) => i.slug === slug)
+            .units.some((u) => (u.fulfillment_types || []).includes("delivery"))
+      );
+      viaDelivery = Boolean(drop);
+    }
     if (!drop) continue; // not orderable right now — stays hidden
     const item = drop["items"].find((i) => i.slug === slug);
     if (!item || item.sold_out) continue;
@@ -306,6 +319,9 @@ async function initAddToCartButtons() {
     group.hidden = false;
     for (const unit of item.units) {
       if (wantedUnits && !wantedUnits.has(unit.name)) continue;
+      // a delivery-only drop cannot sell pickup-only units (slices): the
+      // stepper would promise a checkout the server must refuse
+      if (viaDelivery && !(unit.fulfillment_types || []).includes("delivery")) continue;
       tgAddBoxInfo.set(`${slug}:${unit.name}`, {
         unitName: unit.name,
         priceCents: unit.price_cents,

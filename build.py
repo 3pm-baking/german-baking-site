@@ -1153,6 +1153,23 @@ def split_catalog(catalog: list[dict]) -> dict[str, list[dict]]:
     return {"in_season": in_season, "always_available": always, "previously": previously}
 
 
+def _in_offseason(locations: list, popups: list) -> bool:
+    """True when every market shown on Find Us is past its last date.
+
+    The daily rebuild flips this the morning after the final market: stale
+    pop-ups already drop out of ``load_locations``, stale recurring markets
+    linger as farewell cards, so "all stale (and at least one recurring
+    card)" is the between-seasons state the template fills with the
+    off-season block instead of blank calendar grids.
+    """
+    recurring = [loc for loc in locations if loc.get("type") != "popup"]
+    if not recurring:
+        return False
+    return all(loc.get("stale") for loc in recurring) and all(
+        loc.get("stale") for loc in popups
+    )
+
+
 def build_landing_page(
     env,
     categories,
@@ -1180,6 +1197,7 @@ def build_landing_page(
         pantry_products=categories["pantry"],
         locations=locations,
         popups=popups or [],
+        off_season=_in_offseason(locations, popups or []),
         badge_icons=BADGE_ICONS,
         badge_labels=BADGE_LABELS,
         # Served from the site root, so its cards need no prefix.

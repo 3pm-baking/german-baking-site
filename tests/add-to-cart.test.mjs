@@ -14,7 +14,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
-import { availability, cardSlugs, mount } from "./harness.mjs";
+import { availability, cardSlugs, deliveryOptionFixture, mount } from "./harness.mjs";
 
 /** Mount the homepage with an availability payload built for the real catalog. */
 function index({ items, mutate, cart } = {}) {
@@ -97,6 +97,38 @@ test("a sold-out product gets no stepper", async () => {
 
   assert.equal(page.$(`.tg-add-box[data-slug="${slugs[0]}"]`), null);
   assert.equal(page.$(`[data-tg-add-group][data-slug="${slugs[0]}"]`).hidden, true);
+  await page.close();
+});
+
+test("a delivery-only drop (off-season) fills steppers with deliverable units only", async () => {
+  const items = (slugs) => [
+    {
+      slug: slugs[0],
+      name: "German Cheesecake",
+      capacity: 20,
+      remaining: 6,
+      units: [
+        { name: "slice", price_cents: 600, fulfillment_types: ["pickup"] },
+        { name: "whole", price_cents: 6300, fulfillment_types: ["delivery"] },
+      ],
+    },
+  ];
+  const { page, slugs } = index({
+    items,
+    mutate: (p) => {
+      p.drops[0].fulfillment_options = [deliveryOptionFixture()];
+    },
+  });
+  await page.settle();
+
+  const whole = page.$(`.tg-add-box[data-slug="${slugs[0]}"][data-unit="whole"]`);
+  assert.ok(whole, "whole stepper must render from a delivery-only drop");
+  assert.match(whole.textContent, /whole · \$63/);
+  assert.equal(
+    page.$(`.tg-add-box[data-slug="${slugs[0]}"][data-unit="slice"]`),
+    null,
+    "a pickup-only slice must not render off-season"
+  );
   await page.close();
 });
 
