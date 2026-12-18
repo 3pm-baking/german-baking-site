@@ -222,3 +222,6 @@ __marimo__/
 
 # Node (frontend tests for preorder.js — see package.json)
 node_modules/
+
+# git worktrees
+worktrees/
