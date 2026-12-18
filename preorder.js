@@ -621,12 +621,31 @@ function reconcileCart(cart, availability) {
   const issues = [];
   const validItems = [];
   for (const line of cart.items) {
-    // resolve to the earliest OPEN drop carrying this item — never a closed one
-    const drop = availability.drops.find(
+    // resolve to the earliest OPEN drop that can fulfill this line, never a
+    // closed one. Pickup wins; off-season the only open drops are
+    // delivery-only, and a line added from one of those must not read as
+    // sold out. A delivery drop qualifies only when it can fulfill the
+    // line's own unit: a pickup-only unit (a slice) must still flag sold
+    // out rather than promise a delivery checkout the server refuses.
+    let drop = availability.drops.find(
       (d) =>
         d["items"].some((i) => i.slug === line.slug) &&
         d.fulfillment_options.some((o) => o.type === "pickup" && o.status === "open")
     );
+    if (!drop) {
+      drop = availability.drops.find(
+        (d) =>
+          d["items"].some((i) => i.slug === line.slug) &&
+          d.fulfillment_options.some((o) => o.type === "delivery" && o.status === "open") &&
+          d["items"]
+            .find((i) => i.slug === line.slug)
+            .units.some(
+              (u) =>
+                u.name === line.unit &&
+                (u.fulfillment_types || []).includes("delivery")
+            )
+      );
+    }
     const item = drop && drop["items"].find((i) => i.slug === line.slug);
     if (!drop || !item || item.sold_out) {
       issues.push({ slug: line.slug, reason: "sold_out" });
