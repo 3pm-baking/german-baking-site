@@ -211,6 +211,69 @@ test("ignores a closed drop when resolving a cart line", async () => {
   await page.close();
 });
 
+test("resolves a line against an open delivery-only drop instead of flagging sold out", async () => {
+  // Off-season the only open drops are delivery-only winter drops. The
+  // steppers render from those drops, so a cart line added from one must
+  // survive reconciliation: same resolution rule as the add-to-cart grid,
+  // pickup preferred, delivery fallback carrying the line's unit.
+  const winter = availability();
+  winter.drops[0].fulfillment_options = [deliveryOptionFixture()];
+  winter.drops[0].items[0].units[0].fulfillment_types = ["delivery"];
+
+  const page = mount({
+    page: "cart",
+    routes: { "GET /api/v1/availability": winter },
+    globals: { TAILGATE_MARKETS: marketsMap() },
+    cart: { items: [{ slug: "german-cheesecake", unit: "slice", qty: 2 }] },
+  });
+  await page.settle();
+
+  assert.equal(page.$(".tg-cart-note"), null, "no false sold-out warning");
+  assert.equal(page.$$(".tg-cart-row").length, 1, "the line is preserved");
+  const stored = JSON.parse(page.window.localStorage.getItem("tailgate_cart"));
+  assert.equal(
+    stored.items[0].dropId,
+    winter.drops[0].drop_id,
+    "the stored dropId points at the resolved delivery drop"
+  );
+  await page.close();
+});
+
+test("a delivery-only drop cannot carry a pickup-only unit", async () => {
+  // 'whole' stays pickup-only in this fixture while the only open drop
+  // delivers: the line must flag sold out rather than resolve to a drop
+  // that could never fulfill that unit at checkout.
+  const winter = availability();
+  winter.drops[0].fulfillment_options = [deliveryOptionFixture()];
+  winter.drops[0].items[0].units[0].fulfillment_types = ["delivery"];
+
+  const page = mount({
+    page: "cart",
+    routes: { "GET /api/v1/availability": winter },
+    globals: { TAILGATE_MARKETS: marketsMap() },
+    cart: { items: [{ slug: "german-cheesecake", unit: "whole", qty: 1 }] },
+  });
+  await page.settle();
+
+  assert.match(page.text(".tg-cart-note"), /sold out/i);
+  await page.close();
+});
+
+test("a line no open drop carries is still flagged sold out", async () => {
+  // The delivery fallback widens resolution, it does not resurrect items
+  // that no open drop sells at all.
+  const page = mount({
+    page: "cart",
+    routes: { "GET /api/v1/availability": availability() },
+    globals: { TAILGATE_MARKETS: marketsMap() },
+    cart: { items: [{ slug: "black-forest-cake", unit: "slice", qty: 1 }] },
+  });
+  await page.settle();
+
+  assert.match(page.text(".tg-cart-note"), /sold out/i);
+  await page.close();
+});
+
 // --- quantity control -------------------------------------------------------
 // A number input makes a phone customer type. The whole legal range is small
 // (a drop caps an item at 6), so it is a dropdown instead.
