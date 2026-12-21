@@ -10,6 +10,7 @@ Reads markdown files from content/blog/ and generates blog/index.html + blog/*.h
 import json
 import os
 import re
+import subprocess
 import sys
 from calendar import Calendar
 from datetime import UTC, date, datetime, timedelta
@@ -977,10 +978,18 @@ def update_sitemap(
     base_dir: Path,
     product_slugs: list[str] | None = None,
     blog_posts: list[dict] | None = None,
+    product_dates: dict[str, str] | None = None,
 ) -> None:
     """Update lastmod dates and auto-generate sitemap entries.
 
-    Updates the homepage lastmod to today's date.
+    lastmod is content-derived, not build-derived: an all-equal "everything
+    changed on every build" lastmod carries no crawl-prioritization signal
+    and teaches Google to distrust it (2026-12-20 site sweep).
+
+    Homepage lastmod stays build-date-driven: the homepage is assembled from
+    live market-calendar, location, and availability state that is not dated
+    in any single content file, so today's date is the honest lastmod for it.
+
     If product_slugs is provided, replaces content between <!-- PRODUCT_START -->
     and <!-- PRODUCT_END --> markers with generated product entries.
     If blog_posts is provided, replaces content between <!-- BLOG_START -->
@@ -994,7 +1003,7 @@ def update_sitemap(
     today_str = _today_et().isoformat()
     content = sitemap_path.read_text(encoding="utf-8")
 
-    # Update homepage lastmod
+    # Update homepage lastmod (build-date-driven, see docstring)
     updated = re.sub(
         r"(<loc>https://germanbakingasheville\.com/</loc>\s*<lastmod>)[^<]*(</lastmod>)",
         rf"\g<1>{today_str}\g<2>",
@@ -1002,7 +1011,7 @@ def update_sitemap(
     )
 
     if product_slugs is not None:
-        product_entries = _generate_product_sitemap_entries(product_slugs, today_str)
+        product_entries = _generate_product_sitemap_entries(product_slugs, today_str, product_dates)
         if "<!-- PRODUCT_START -->" in updated and "<!-- PRODUCT_END -->" in updated:
             updated = re.sub(
                 r"<!-- PRODUCT_START -->.*<!-- PRODUCT_END -->",
@@ -1031,16 +1040,22 @@ def update_sitemap(
         print("  sitemap.xml unchanged")
     else:
         sitemap_path.write_text(updated, encoding="utf-8")
-        print(f"✓ sitemap.xml → all lastmod dates updated to {today_str}")
+        print("✓ sitemap.xml → lastmod dates refreshed (content-derived)")
 
 
-def _generate_product_sitemap_entries(slugs: list[str], today_str: str) -> str:
-    """Generate sitemap <url> entries for all product pages."""
+def _generate_product_sitemap_entries(slugs: list[str], today_str: str, product_dates: dict[str, str] | None) -> str:
+    """Generate sitemap <url> entries for all product pages.
+
+    Product YAMLs carry no date field, so their content date (last git commit
+    of the source YAML, computed by ``product_content_dates``) is passed in;
+    fall back to today when a date is missing so an entry is never dropped.
+    """
+    dates = product_dates or {}
     entries = []
     for slug in sorted(slugs):
         entries.append("  <url>")
         entries.append(f"    <loc>https://germanbakingasheville.com/products/{slug}.html</loc>")
-        entries.append(f"    <lastmod>{today_str}</lastmod>")
+        entries.append(f"    <lastmod>{dates.get(slug, today_str)}</lastmod>")
         entries.append("    <changefreq>monthly</changefreq>")
         entries.append("    <priority>0.8</priority>")
         entries.append("  </url>")
@@ -1048,11 +1063,18 @@ def _generate_product_sitemap_entries(slugs: list[str], today_str: str) -> str:
 
 
 def _generate_blog_sitemap_entries(posts: list[dict], today_str: str) -> str:
-    """Generate sitemap <url> entries for blog index and all blog posts."""
+    """Generate sitemap <url> entries for blog index and all blog posts.
+
+    Post lastmod is the frontmatter ``updated_date`` when set, else ``date``.
+    The blog index lastmod follows the newest post content date, so it moves
+    only when a post changes rather than on every build.
+    """
+    lastmods = [post.get("updated_date") or post["date"] for post in posts]
+    blog_index_lastmod = max(lastmods, default=today_str)
     entries = [
         "  <url>",
         "    <loc>https://germanbakingasheville.com/blog/</loc>",
-        f"    <lastmod>{today_str}</lastmod>",
+        f"    <lastmod>{blog_index_lastmod}</lastmod>",
         "    <changefreq>weekly</changefreq>",
         "    <priority>0.7</priority>",
         "  </url>",
@@ -1060,11 +1082,43 @@ def _generate_blog_sitemap_entries(posts: list[dict], today_str: str) -> str:
     for post in posts:
         entries.append("  <url>")
         entries.append(f"    <loc>https://germanbakingasheville.com/blog/{post['slug']}.html</loc>")
-        entries.append(f"    <lastmod>{today_str}</lastmod>")
+        entries.append(f"    <lastmod>{post.get('updated_date') or post['date']}</lastmod>")
         entries.append("    <changefreq>monthly</changefreq>")
         entries.append("    <priority>0.7</priority>")
         entries.append("  </url>")
     return "\n".join(entries)
+
+
+def _git_content_date(base_dir: Path, filepath: Path, fallback: str) -> str:
+    """Last commit date (YYYY-MM-DD) that touched ``filepath``, else fallback."""
+    try:
+        result = subprocess.run(
+            ["git", "log", "-1", "--format=%cs", "--", str(filepath)],
+            cwd=base_dir,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        date_str = result.stdout.strip()
+        return date_str if date_str else fallback
+    except subprocess.CalledProcessError, OSError:
+        return fallback
+
+
+def product_content_dates(content_dir: Path, base_dir: Path, products: list[dict], fallback: str) -> dict[str, str]:
+    """Content date per product slug, for sitemap lastmod.
+
+    Reads the ``_source_path`` recorded by ``load_products_by_category`` and
+    resolves it to the YAML's last git commit date. Products without git
+    history (or a source path) fall back to ``fallback``.
+    """
+    dates = {}
+    for product in products:
+        source_path = product.get("_source_path")
+        dates[product["slug"]] = (
+            _git_content_date(base_dir, content_dir / source_path, fallback) if source_path else fallback
+        )
+    return dates
 
 
 def parse_product(filepath: Path) -> dict:
@@ -1116,6 +1170,10 @@ def load_products_by_category(content_dir: Path) -> dict:
         for yaml_file in yaml_files:
             try:
                 product_data = parse_product(yaml_file)
+                # Source path (relative to content_dir) for sitemap lastmod
+                # derivation (content date = last commit of the YAML; see
+                # product_content_dates).
+                product_data["_source_path"] = yaml_file.relative_to(content_dir).as_posix()
                 products.append(product_data)
             except Exception as e:
                 print(f"✗ Error loading {yaml_file.name}: {e}")
@@ -1622,8 +1680,17 @@ def build_all():
     # Seasonal Thanksgiving preorder page (URL is permanent; state via flag)
     build_thanksgiving_page(env, categories)
 
+    # Content-derived lastmod dates for product pages (git date of each
+    # product YAML; see update_sitemap docstring)
+    product_dates = product_content_dates(
+        content_dir,
+        base_dir,
+        categories.get("catalog", []) + categories.get("pantry", []),
+        _today_et().isoformat(),
+    )
+
     # Update sitemap lastmod for homepage and regenerate product entries
-    update_sitemap(base_dir, product_slugs=all_product_slugs)
+    update_sitemap(base_dir, product_slugs=all_product_slugs, product_dates=product_dates)
 
     # Build product pages
     built_count, errors = build_product_pages(env, categories, product_to_blog_posts=product_to_blog_posts)
@@ -1642,7 +1709,12 @@ def build_all():
     build_orders_page(env)
 
     # Update sitemap with blog entries
-    update_sitemap(base_dir, product_slugs=all_product_slugs, blog_posts=blog_posts)
+    update_sitemap(
+        base_dir,
+        product_slugs=all_product_slugs,
+        blog_posts=blog_posts,
+        product_dates=product_dates,
+    )
 
     # Ordering layer: verify the generated pages are actually wired up before
     # declaring the build good. These are build-time, so a mis-wired cart is a
