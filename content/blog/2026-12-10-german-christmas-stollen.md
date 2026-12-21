@@ -6,10 +6,10 @@ author: William
 excerpt: German Christmas stollen is an Advent loaf that keeps for weeks. Its
   history runs through Dresden's Striezelmarkt, and ours is Oma Anneliese's
   recipe, at our holiday market tables now.
-meta_description: "What is stollen? The German Christmas fruit bread
-  (Christstollen) explained: Dresden history, why it keeps for weeks, and Oma
-  Anneliese's Stollen baked in Asheville, NC."
-page_title: "What Is Stollen? Christstollen, the German Christmas Fruit Bread"
+meta_description: "What is Christstollen? The German Christmas fruit bread,
+  explained: Dresden history, why it keeps for weeks, and Oma Anneliese's
+  Stollen baked in Asheville, NC."
+page_title: "What Is Christstollen? The German Christmas Fruit Bread"
 image: stollen-christmas-market.jpg
 hide_featured_image: true
 ---
