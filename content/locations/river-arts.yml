@@ -8,6 +8,11 @@ schedule:
   day_of_week: Wednesday
   end_date: '2027-03-24'
   end_time: '17:30'
+  exclude_dates:
+  - '2026-12-23'
+  - '2026-12-30'
+  - '2027-01-06'
+  - '2027-01-13'
   frequency:
     interval_weeks: 1
     offset_weeks: 0
