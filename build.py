@@ -913,20 +913,69 @@ def build_blog_index(env: Environment, posts: list[dict]) -> None:
     print("✓ templates/blog-index.html → blog/index.html")
 
 
-def build_404_page(env: Environment, locations: list) -> None:
+def _upcoming_occurrences(loc: dict, today: date) -> list[date]:
+    """Dates on or after *today* where this location holds a market.
+
+    Recurring markets: on-cycle dates minus exclude_dates, plus
+    extra_dates. Pop-ups: their explicit dates list.
+    """
+    if loc.get("dates"):
+        return sorted(d for d in loc["dates"] if d >= today)
+    start, end = loc.get("start_date"), loc.get("end_date")
+    if not start or not end:
+        return []
+    first = start + timedelta(weeks=loc.get("offset_weeks", 0))
+    step = timedelta(weeks=loc.get("interval_weeks", 1))
+    days: set[date] = set()
+    d = first
+    while d <= end:
+        days.add(d)
+        d += step
+    days -= set(loc.get("exclude_dates") or [])
+    days |= set(loc.get("extra_dates") or [])
+    return sorted(d for d in days if d >= today)
+
+
+def next_market_day(locations: list) -> dict | None:
+    """Soonest upcoming market day among non-stale locations.
+
+    Returns {"date": date, "markets": [names]} or None when no market
+    is scheduled ahead (off-season).
+    """
+    today = _today_et()
+    best: dict | None = None
+    for loc in locations:
+        if loc["stale"]:
+            continue
+        upcoming = _upcoming_occurrences(loc, today)
+        if not upcoming:
+            continue
+        day = upcoming[0]
+        if best is None or day < best["date"]:
+            best = {"date": day, "markets": [loc["name"]]}
+        elif day == best["date"] and loc["name"] not in best["markets"]:
+            best["markets"].append(loc["name"])
+    return best
+
+
+def build_404_page(env: Environment, locations: list, market_calendars: list) -> None:
     """Generate the branded 404 page.
 
     GitHub Pages serves 404.html automatically for any URL without a file,
     which beats the default "File not found" GitHub boilerplate. The page
-    shows the current market locations so a lost visitor lands on
-    "where to find us" instead of a dead end.
+    shows the next market day and the market calendar so a lost visitor
+    lands on "where to find us" instead of a dead end.
     """
     template = env.get_template("404.html")
     # Only markets we currently attend: the homepage Find Us list keeps
     # past-season recurring markets as greyed-out thank-you cards, which
     # would answer "where to find us" with markets that are over.
     current = [loc for loc in locations if not loc["stale"]]
-    html = template.render(locations=current)
+    html = template.render(
+        locations=current,
+        market_calendars=market_calendars,
+        next_market=next_market_day(current),
+    )
     output_file = Path(__file__).parent / "404.html"
     output_file.write_text(html, encoding="utf-8")
     print("✓ templates/404.html → 404.html")
@@ -1654,7 +1703,7 @@ def build_all():
     build_blog_index(env, blog_posts)
     blog_count, blog_errors = build_blog_pages(env, blog_posts)
     build_rss_feed(env, blog_posts)
-    build_404_page(env, locations)
+    build_404_page(env, locations, market_calendars)
 
     # Ordering pages (pre-order cart + order status)
     build_cart_page(env)

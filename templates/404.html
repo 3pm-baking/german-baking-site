@@ -50,11 +50,15 @@
             </div>
           </header>
           <div class="blog-post__content">
+            {% if next_market %}
+              <p>You can find us on {{ next_market.date.strftime('%a, %b %-d') }} at the {{ next_market.markets | join(' and ') }} next.</p>
+            {% endif %}
             <p>We could not find what you were looking for. But this is where you are able to find us:</p>
             {% if locations %}
               <div class="locations-grid">
                 {% for location in locations %}
-                  <div class="location-card{% if location.upcoming %} location-card--upcoming{% endif %}">
+                  <div class="location-card{% if location.upcoming %} location-card--upcoming{% endif %}"
+                       data-name="{{ location.name | e }}">
                     <p class="location-card__name">
                       {% if location.url %}
                         <a href="{{ location.url }}" target="_blank" rel="noopener noreferrer">{{ location.name }}</a>
@@ -79,6 +83,22 @@
                   </div>
                 {% endfor %}
               </div>
+            {% endif %}
+            {% if market_calendars %}
+              <h3 class="find-us__subheading">Market Calendar</h3>
+              <div class="market-calendars">
+                {% for cal in market_calendars %}
+                  {% include 'partials/market-calendar.html' %}
+                {% endfor %}
+              </div>
+              <p class="market-calendar__legend">
+                <span class="market-calendar__legend-swatch market-calendar__legend-swatch--market"></span>
+                Weekly markets
+              </p>
+              <p class="market-calendar__disclaimer">
+                Schedule may change - pop-ups, ordering, and the full calendar are on the
+                <a href="index.html#find-us">Find Us section</a> of the homepage.
+              </p>
             {% endif %}
             <p>Addresses, pop-ups, and ordering options are all on the <a href="index.html#find-us">Find Us section</a> of the homepage.</p>
           </div>
