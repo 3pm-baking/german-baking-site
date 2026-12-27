@@ -12,7 +12,7 @@ meta_description: Meet wright, an open-source Python library for production plan
 
 ## The Engine Behind the Grocery List
 
-A couple weeks ago I wrote about how we [automate our market day grocery lists](/blog/automated-grocery-lists.html). That system runs on something I built called [wright](https://github.com/3pm-baking/wright), a Python library for production planning, recipe costing, and shopping list aggregation. It is the engine that does all the math behind scaling recipes, consolidating ingredients, calculating costs, and detecting allergens. We just released it as [open source](https://github.com/3pm-baking/wright).
+A couple weeks ago I wrote about how we [automate our market day grocery lists](/blog/automated-grocery-lists.html). That system runs on something I built called [wright](https://wright.germanbakingasheville.com), a Python library for production planning, recipe costing, and shopping list aggregation. It is the engine that does all the math behind scaling recipes, consolidating ingredients, calculating costs, and detecting allergens. We just released it as [open source](https://github.com/3pm-baking/wright).
 
 ## What It Is
 
