@@ -59,8 +59,12 @@ def sync_locations(locations: list[dict], base: Path) -> dict:
 
         if existing_path:
             existing = yaml.safe_load(existing_path.read_text()) or {}
-            # Merge: preserve site-specific fields, overwrite with incoming fields
-            merged = {**existing, **update}
+            # Replace semantics: a field dropped from the payload (e.g. a
+            # registry note deleted upstream) must also drop from the site
+            # file. A straight {**existing, **update} merge keeps the stale
+            # key forever. The payload is the source of truth.
+            merged = {k: v for k, v in existing.items() if k in update}
+            merged.update(update)
             raw_yaml = yaml.dump(merged, allow_unicode=True, default_flow_style=False, sort_keys=False)
             content = LOCATIONS_HEADER + raw_yaml
             if existing_path.read_text() == content:

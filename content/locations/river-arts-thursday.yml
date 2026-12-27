@@ -2,7 +2,6 @@
 # Edits will be overwritten on the next repository dispatch.
 address: New Belgium Brewing, 21 Craven St, Asheville, NC 28806
 name: River Arts District Farmers Market
-notes: One-off Thursday trial visit.
 schedule:
   day_of_week: Thursday
   end_date: '2026-09-24'

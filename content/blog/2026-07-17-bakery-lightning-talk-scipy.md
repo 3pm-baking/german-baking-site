@@ -28,7 +28,7 @@ Technology is not the only way to make things easier though. We can get more cle
 
 After the talk, a few people came up. Some said they make gluten-free items too, just not at the same scale. Others mentioned they were trying to build their own shopping list system and wondered if [wright](/blog/meet-wright-open-source-engine.html) could help. Nothing dramatic, but it sparked some interest.
 
-That is why I released wright as open source in the first place. It is the engine behind most of what we do, and if it helps someone else solve a similar problem, that is the point.
+That is why I released wright as open source in the first place. It is the engine behind most of what we do, and if it helps someone else solve a similar problem, that is the point. If you want to see what it does without reading code, the guides at [wright.germanbakingasheville.com](https://wright.germanbakingasheville.com) walk through recipe costing, consolidated shopping lists, and allergen detection step by step.
 
 ## Why It Matters
 

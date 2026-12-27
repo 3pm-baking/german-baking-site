@@ -2,8 +2,6 @@
 # Edits will be overwritten on the next repository dispatch.
 address: UNC Asheville Lot P28, 275 Edgewood Rd, Asheville, NC 28804
 name: North Asheville Tailgate Market
-notes: Main season per the official site's 2026 dates. The 2026-09-26 day was a trial
-  run. 2027 main season gets its own entry when confirmed.
 schedule:
   day_of_week: Saturday
   end_date: '2026-11-21'
