@@ -922,7 +922,11 @@ def build_404_page(env: Environment, locations: list) -> None:
     "where to find us" instead of a dead end.
     """
     template = env.get_template("404.html")
-    html = template.render(locations=locations)
+    # Only markets we currently attend: the homepage Find Us list keeps
+    # past-season recurring markets as greyed-out thank-you cards, which
+    # would answer "where to find us" with markets that are over.
+    current = [loc for loc in locations if not loc["stale"]]
+    html = template.render(locations=current)
     output_file = Path(__file__).parent / "404.html"
     output_file.write_text(html, encoding="utf-8")
     print("✓ templates/404.html → 404.html")
