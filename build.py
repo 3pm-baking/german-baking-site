@@ -913,15 +913,6 @@ def build_blog_index(env: Environment, posts: list[dict]) -> None:
     print("✓ templates/blog-index.html → blog/index.html")
 
 
-REDIRECTS: dict[str, str] = {
-    # Stale URL -> current URL. GitHub Pages has no server-side redirects,
-    # so each entry is built as a stub page with a meta refresh.
-    # This slug gained a -2026 suffix when the post was created; the bare
-    # slug keeps circulating in older links.
-    "blog/bakery-lightning-talk-scipy.html": "blog/bakery-lightning-talk-scipy-2026.html",
-}
-
-
 def build_404_page(env: Environment, locations: list) -> None:
     """Generate the branded 404 page.
 
@@ -935,33 +926,6 @@ def build_404_page(env: Environment, locations: list) -> None:
     output_file = Path(__file__).parent / "404.html"
     output_file.write_text(html, encoding="utf-8")
     print("✓ templates/404.html → 404.html")
-
-
-def build_redirect_stubs() -> None:
-    """Generate meta-refresh stub pages for renamed URLs.
-
-    Must run AFTER build_blog_pages, which deletes every blog/*.html
-    except index.html before rebuilding.
-    """
-    stub = (
-        "<!DOCTYPE html>\n"
-        '<html lang="en">\n'
-        "  <head>\n"
-        '    <meta charset="UTF-8">\n'
-        '    <meta name="robots" content="noindex">\n'
-        '    <meta http-equiv="refresh" content="0; url=/{new}">\n'
-        '    <link rel="canonical" href="https://germanbakingasheville.com/{new}">\n'
-        "  </head>\n"
-        "  <body>\n"
-        '    <p>This page has moved to <a href="/{new}">/{new}</a>.</p>\n'
-        "  </body>\n"
-        "</html>\n"
-    )
-    for old, new in REDIRECTS.items():
-        output_file = Path(__file__).parent / old
-        output_file.parent.mkdir(exist_ok=True)
-        output_file.write_text(stub.format(new=new), encoding="utf-8")
-        print(f"✓ redirect stub: {old} → {new}")
 
 
 def build_products_index(env: Environment, categories: dict) -> None:
@@ -1686,7 +1650,6 @@ def build_all():
     build_blog_index(env, blog_posts)
     blog_count, blog_errors = build_blog_pages(env, blog_posts)
     build_rss_feed(env, blog_posts)
-    build_redirect_stubs()
     build_404_page(env, locations)
 
     # Ordering pages (pre-order cart + order status)
