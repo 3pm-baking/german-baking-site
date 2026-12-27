@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    {% include 'partials/analytics.html' %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="3pm German Baking">
+    <meta property="og:title" content="Page Not Found | 3pm German Baking">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Page Not Found | 3pm German Baking">
+    <title>Page Not Found | 3pm German Baking</title>
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <link rel="apple-touch-icon" href="images/logo.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap"
+          media="print"
+          onload="this.media='all'">
+    <noscript>
+      <link rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap">
+    </noscript>
+    <link rel="stylesheet" href="styles.min.css">
+    <meta name="theme-color" content="#1a1a1a">
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header class="blog-header">
+      <div class="container">
+        <a href="index.html" class="blog-header__logo-link">
+          <img src="images/logo.png"
+               alt="3pm German Baking"
+               width="400"
+               height="400"
+               class="blog-header__logo">
+        </a>
+      </div>
+    </header>
+    <main id="main-content" class="blog-post">
+      <div class="container container--narrow">
+        <article>
+          <header class="blog-post__header">
+            <h1 class="blog-post__title">Page not found</h1>
+            <div class="divider">
+              <span class="divider__icon">✿</span>
+            </div>
+          </header>
+          <div class="blog-post__content">
+            <p>We could not find what you were looking for. But this is where you are able to find us:</p>
+            {% if locations %}
+              <div class="locations-grid">
+                {% for location in locations %}
+                  <div class="location-card{% if location.upcoming %} location-card--upcoming{% endif %}">
+                    <p class="location-card__name">
+                      {% if location.url %}
+                        <a href="{{ location.url }}" target="_blank" rel="noopener noreferrer">{{ location.name }}</a>
+                      {% else %}
+                        {{ location.name }}
+                      {% endif %}
+                    </p>
+                    <p class="location-card__details">
+                      {{ location.schedule }}
+                      {% if location.address %}
+                        <br>
+                        <a href="https://www.google.com/maps/search/?api=1&query={{ location.address | urlencode }}"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="location-card__map-link">{{ location.address }}</a>
+                      {% endif %}
+                      {% if location.note %}
+                        <br>
+                        <em>{{ location.note }}</em>
+                      {% endif %}
+                    </p>
+                  </div>
+                {% endfor %}
+              </div>
+            {% endif %}
+            <p>Addresses, pop-ups, and ordering options are all on the <a href="index.html#find-us">Find Us section</a> of the homepage.</p>
+          </div>
+        </article>
+      </div>
+    </main>
+    {% include 'partials/footer.html' %}
+  </body>
+</html>

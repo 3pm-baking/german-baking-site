@@ -913,6 +913,21 @@ def build_blog_index(env: Environment, posts: list[dict]) -> None:
     print("✓ templates/blog-index.html → blog/index.html")
 
 
+def build_404_page(env: Environment, locations: list) -> None:
+    """Generate the branded 404 page.
+
+    GitHub Pages serves 404.html automatically for any URL without a file,
+    which beats the default "File not found" GitHub boilerplate. The page
+    shows the current market locations so a lost visitor lands on
+    "where to find us" instead of a dead end.
+    """
+    template = env.get_template("404.html")
+    html = template.render(locations=locations)
+    output_file = Path(__file__).parent / "404.html"
+    output_file.write_text(html, encoding="utf-8")
+    print("✓ templates/404.html → 404.html")
+
+
 def build_products_index(env: Environment, categories: dict) -> None:
     """Generate the all-products listing page (products/index.html).
 
@@ -1635,6 +1650,7 @@ def build_all():
     build_blog_index(env, blog_posts)
     blog_count, blog_errors = build_blog_pages(env, blog_posts)
     build_rss_feed(env, blog_posts)
+    build_404_page(env, locations)
 
     # Ordering pages (pre-order cart + order status)
     build_cart_page(env)
