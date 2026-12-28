@@ -5,7 +5,7 @@
     <link>https://germanbakingasheville.com/blog/</link>
     <description>German baking traditions, Asheville food culture, and stories from our micro bakery in Western North Carolina.</description>
     <language>en-us</language>
-    <lastBuildDate>Sun, 27 Dec 2026 17:32:26 +0000</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 13:58:30 +0000</lastBuildDate>
     <atom:link href="https://germanbakingasheville.com/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
       <url>https://germanbakingasheville.com/images/logo.png</url>
@@ -430,7 +430,7 @@ is the reason our bakery is named 3pm German Baking.</p>
                      type="image/png"/>
       
       <description><![CDATA[<h2>The Engine Behind the Grocery List</h2>
-<p>A couple weeks ago I wrote about how we <a href="/blog/automated-grocery-lists.html">automate our market day grocery lists</a>. That system runs on something I built called <a href="https://github.com/3pm-baking/wright">wright</a>, a Python library for production planning, recipe costing, and shopping list aggregation. It is the engine that does all the math behind scaling recipes, consolidating ingredients, calculating costs, and detecting allergens. We just released it as <a href="https://github.com/3pm-baking/wright">open source</a>.</p>
+<p>A couple weeks ago I wrote about how we <a href="/blog/automated-grocery-lists.html">automate our market day grocery lists</a>. That system runs on something I built called <a href="https://wright.germanbakingasheville.com">wright</a>, a Python library for production planning, recipe costing, and shopping list aggregation. It is the engine that does all the math behind scaling recipes, consolidating ingredients, calculating costs, and detecting allergens. We just released it as <a href="https://github.com/3pm-baking/wright">open source</a>.</p>
 <h2>What It Is</h2>
 <p>Wright is a bill-of-materials library. That means it handles the same kind of planning whether you are baking cakes, building a deck, or brewing beer. You define your assemblies (or recipes) with their components and materials (or ingredients), and wright handles the rest. That includes costing from purchase data, grouping shopping lists by store aisle, converting between units, detecting allergens and dietary properties, analyzing nutrition, and tracking supply levels.</p>
 <p>You give it your recipes and your price data, and it does the rest. It is also MIT licensed, so you can adapt it however you need for whatever kind of production planning you are doing.</p>
